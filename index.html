@@ -262,7 +262,7 @@ label.f{display:block;margin:12px 0 6px;font-weight:800;font-size:15px}
 .jgrid .game.wide svg{width:110px;height:auto;flex:none}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px}
 .pcard{background:var(--card);border-radius:20px;overflow:hidden;text-align:start;box-shadow:0 2px 14px #b0405a14;display:flex;flex-direction:column;position:relative}
-.pcard svg{display:block;width:100%;height:auto;background:var(--rose-s)}
+.pcard svg{display:block;width:100%;height:auto}
 .pcard b{font:700 16px/1.2 Outfit,sans-serif;padding:10px 12px 2px}
 .pcard small{padding:0 12px 12px;color:var(--mute);font-size:12px;font-weight:700}
 .pcard .fav{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}
@@ -293,7 +293,7 @@ label.f{display:block;margin:12px 0 6px;font-weight:800;font-size:15px}
 </section>
 <section id="v-posturas" class="view" hidden>
   <div class="bar"><button class="ib" data-go="juegos" aria-label="Volver">‹</button><div class="t">Posturas</div><span></span></div>
-  <p class="pad mute small" style="margin:0 0 10px">Ella en rosa, su pareja en lila. Toca una postura para ver cómo es, para qué va mejor y trucos.</p>
+  <p class="pad mute small" style="margin:0 0 10px">Ella en rosa, él en azul. Toca una postura para ver cómo es, para qué va mejor y trucos.</p>
   <div class="chipsbar" id="pos-f"></div>
   <div class="pgrid" id="pgrid"></div>
   <div style="height:20px"></div>
@@ -379,6 +379,7 @@ article ul{margin:0 0 12px;padding-left:22px}article li{margin:6px 0;font-size:1
 
 <script src="content.js"></script>
 <script src="content2.js"></script>
+<script src="posturas.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -918,7 +919,7 @@ function figSvg(f,col){
   s+=`<circle cx="${f.h[0]}" cy="${f.h[1]}" r="10.5" fill="${col}"/>`;
   return s;
 }
-function posSvg(x){
+function posSvg(x){if(C0.posSvg)return C0.posSvg(x);
   const sc={bed:'<rect x="6" y="100" width="188" height="14" rx="7" fill="var(--card)" opacity=".9"/><rect x="6" y="100" width="40" height="14" rx="7" fill="#fff" opacity=".55"/>',
     top:'<rect x="8" y="26" width="184" height="92" rx="16" fill="var(--card)" opacity=".75"/><rect x="14" y="46" width="22" height="52" rx="8" fill="#fff" opacity=".6"/>',
     floor:'<rect x="0" y="128" width="200" height="4" rx="2" fill="var(--card)"/>',
@@ -941,7 +942,7 @@ function renderPosturas(){
 function openPos(id){
   const x=C0.POS.find(p=>p.id===id);if(!x)return;const fav=S.set.fav.includes(id),tr=S.set.tried.includes(id);
   const rate=(lbl,v,c)=>`<div class="rate" style="--c:${c}"><span>${lbl}</span><div>${[1,2,3,4,5].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</div></div>`;
-  $('#rd').innerHTML=`<div style="background:var(--rose-s);padding:10px 0">${posSvg(x)}</div><article><p class="small" style="color:var(--rose);font-weight:800;margin:16px 0 4px">${esc(x.c.toUpperCase())}</p><h2 style="margin-bottom:14px">${esc(x.n)}</h2>${rate('Intimidad',x.r[0],'var(--rose)')}${rate('Placer para ella',x.r[1],'var(--lav)')}${rate('Dificultad',x.r[2],'var(--sun)')}${x.t.length?`<div class="chips" style="margin:12px 0">${x.t.map(t=>`<span class="chip pl" style="min-height:34px;font-size:13px">${esc(cap(t))}</span>`).join('')}</div>`:''}<h3>Cómo es</h3><p>${esc(x.d)}</p><h3>Truco</h3><p>${esc(x.tip)}</p><div class="two" style="margin:16px 0 24px"><button class="btn ${fav?'':'alt'}" data-pfav="${x.id}">${fav?'♥ Favorita':'♡ Favorita'}</button><button class="btn ${tr?'':'alt'}" data-ptry="${x.id}">${tr?'✓ Probada':'La hemos probado'}</button></div></article>`;
+  $('#rd').innerHTML=`<div>${posSvg(x)}</div><article><p class="small" style="color:var(--rose);font-weight:800;margin:16px 0 4px">${esc(x.c.toUpperCase())}</p><h2 style="margin-bottom:14px">${esc(x.n)}</h2>${rate('Intimidad',x.r[0],'var(--rose)')}${rate('Placer para ella',x.r[1],'var(--lav)')}${rate('Dificultad',x.r[2],'var(--sun)')}${x.t.length?`<div class="chips" style="margin:12px 0">${x.t.map(t=>`<span class="chip pl" style="min-height:34px;font-size:13px">${esc(cap(t))}</span>`).join('')}</div>`:''}<h3>Cómo es</h3><p>${esc(x.d)}</p><h3>Truco</h3><p>${esc(x.tip)}</p><div class="two" style="margin:16px 0 24px"><button class="btn ${fav?'':'alt'}" data-pfav="${x.id}">${fav?'♥ Favorita':'♡ Favorita'}</button><button class="btn ${tr?'':'alt'}" data-ptry="${x.id}">${tr?'✓ Probada':'La hemos probado'}</button></div></article>`;
   $('#reader').hidden=false;$('#reader .sheet').scrollTop=0;
 }
 
