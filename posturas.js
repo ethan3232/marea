@@ -220,3 +220,81 @@ P({id:'69-lado',n:'69 de lado',c:'Oral',r:[4,4,1],t:['principiantes'],sc:'top',
 ];
 M.POS_TAGS=['más placer para ella','principiantes','para la regla','embarazo','si hay dolor'];
 })(window.MAREA);
+
+/* ---------- Esquemas e ilustraciones para los artículos ---------- */
+(function(M){
+const T=(x,y,t,a,s)=>`<text x="${x}" y="${y}" text-anchor="${a||'start'}" font-family="Nunito,sans-serif" font-weight="700" font-size="${s||9}" fill="#5a1a3a">${t}</text>`;
+const LN=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#b0708c" stroke-width="1"/>`;
+const BG=(h)=>`<rect width="300" height="${h}" rx="0" fill="#fff4f6"/>`;
+M.VIS={
+clitoris:()=>`<svg viewBox="0 0 300 230">${BG(230)}
+<path d="M150 70 C132 100 112 150 92 205" stroke="#e8597d" stroke-width="13" fill="none" stroke-linecap="round"/>
+<path d="M150 70 C168 100 188 150 208 205" stroke="#e8597d" stroke-width="13" fill="none" stroke-linecap="round"/>
+<path d="M134 118 C112 140 118 190 140 196 C148 170 146 140 134 118Z" fill="#c03a66" opacity=".85"/>
+<path d="M166 118 C188 140 182 190 160 196 C152 170 154 140 166 118Z" fill="#c03a66" opacity=".85"/>
+<rect x="143" y="52" width="14" height="40" rx="7" fill="#e8597d"/>
+<circle cx="150" cy="50" r="10" fill="#ff8fab"/>
+<path d="M134 50 C136 30 164 30 166 50" stroke="#f7b5c8" stroke-width="7" fill="none" stroke-linecap="round"/>
+<circle cx="150" cy="112" r="3.2" fill="#7a2440"/>
+<ellipse cx="150" cy="155" rx="8" ry="20" fill="#fff" stroke="#7a2440" stroke-width="2"/>
+${LN(166,34,212,22)}${T(214,25,'Capuchón')}
+${LN(160,50,212,48)}${T(214,51,'Glande')}
+${LN(157,78,212,76)}${T(214,79,'Cuerpo')}
+${LN(153,112,212,104)}${T(214,107,'Salida de la uretra')}
+${LN(176,150,232,140)}${T(234,143,'Bulbos')}
+${LN(200,190,232,178)}${T(234,181,'Brazos o raíces')}
+${LN(142,160,70,150)}${T(68,153,'Entrada de la','end')}${T(68,164,'vagina','end')}
+${T(150,222,'Mide unos 9-10 cm en total; la mayor parte está por dentro','middle',8.5)}
+</svg>`,
+zonas:()=>`<svg viewBox="0 0 300 250">${BG(250)}
+<g fill="#ffd1dc" stroke="#e8597d" stroke-width="2">
+<circle cx="150" cy="38" r="20"/>
+<path d="M126 64 Q150 56 174 64 L184 120 Q180 140 186 160 L114 160 Q120 140 116 120Z"/>
+<path d="M126 66 L100 124 L108 128 L130 84Z"/><path d="M174 66 L200 124 L192 128 L170 84Z"/>
+<path d="M118 158 L128 240 L144 240 L148 168 L152 168 L156 240 L172 240 L182 158Z"/></g>
+${[[138,28,'Labios'],[166,44,'Orejas'],[150,60,'Cuello'],[136,90,'Pecho'],[164,90,'Pezones'],[150,130,'Vientre'],[150,166,'Vulva y clítoris'],[134,192,'Muslos (cara interna)'],[164,222,'Corvas y pies']].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5" fill="#c8284e"/>`).join('')}
+${LN(138,28,102,24)}${T(100,27,'Labios','end')}${LN(166,44,236,30)}${T(238,33,'Orejas y nuca')}${LN(150,60,236,56)}${T(238,59,'Cuello')}
+${LN(136,90,102,84)}${T(100,87,'Pecho','end')}${T(100,98,'y pezones','end')}${LN(150,130,236,124)}${T(238,127,'Vientre bajo')}
+${LN(150,166,236,166)}${T(238,169,'Vulva y clítoris')}${LN(134,192,102,192)}${T(100,195,'Cara interna','end')}${T(100,206,'de los muslos','end')}
+${LN(164,222,236,214)}${T(238,217,'Corvas y pies')}
+</svg>`,
+fases:()=>{const P=[[20,170],[70,150],[120,95],[175,70],[205,30],[240,110],[285,170]];const d='M'+P.map(p=>p.join(' ')).join(' L');
+ return`<svg viewBox="0 0 300 200">${BG(200)}<path d="${d}" fill="none" stroke="#ff4f72" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+ ${[['Deseo',45,185],['Excitación',100,185],['Meseta',160,185],['Orgasmo',208,185],['Resolución',262,185]].map(([t,x,y])=>T(x,y,t,'middle',10)).join('')}
+ <circle cx="205" cy="30" r="7" fill="#8b6cff"/>${T(215,26,'Pico',null,9)}
+ ${T(150,16,'Las fases de la respuesta sexual','middle',11)}</svg>`},
+deseo:()=>{const W=300,H=190,X=d=>20+(d-1)*(260/27),pts=[];for(let d=1;d<=28;d++){const v=40+50*Math.exp(-((d-14)**2)/18)+8*Math.exp(-((d-3)**2)/4)-10*Math.exp(-((d-25)**2)/10);pts.push([X(d),150-v])}
+ const ph=[[1,5,'#ffe0e8','Regla'],[6,11,'#fff1f4','Folicular'],[12,16,'#d9f5f1','Ovulación'],[17,28,'#ece6ff','Lútea']];
+ return`<svg viewBox="0 0 ${W} ${H}">${BG(H)}${ph.map(([a,b,c,t])=>`<rect x="${X(a)-4}" y="20" width="${X(b)-X(a)+8}" height="130" fill="${c}"/>${T((X(a)+X(b))/2,166,t,'middle',9)}`).join('')}
+ <path d="M${pts.map(p=>p.map(n=>n.toFixed(1)).join(' ')).join(' L')}" fill="none" stroke="#ff4f72" stroke-width="4" stroke-linecap="round"/>
+ ${T(150,14,'Cómo suele cambiar el deseo durante el ciclo','middle',10)}${T(150,184,'Día 1 → día 28 · cada cuerpo es distinto: registra el tuyo','middle',8.5)}</svg>`},
+juguetes:()=>{const it=[['Bala',`<rect x="-7" y="-20" width="14" height="40" rx="7"/>`],['Succionador',`<path d="M-14 20 Q-16 -6 0 -14 Q16 -6 14 20Z"/><ellipse cx="0" cy="-14" rx="7" ry="4" fill="#fff"/>`],['Varita',`<rect x="-5" y="-6" width="10" height="34" rx="5"/><circle cx="0" cy="-14" r="12"/>`],['Rabbit',`<path d="M-4 28 L-4 -10 Q-4 -24 6 -24 Q12 -20 8 -8 L8 28Z"/><path d="M8 6 Q20 2 22 -10" stroke-width="7" stroke-linecap="round" fill="none"/>`],['Para parejas',`<path d="M-10 -20 Q-22 0 -10 20" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-10 -20 Q6 -24 10 -8" stroke-width="10" stroke-linecap="round" fill="none"/>`],['Anillo',`<circle cx="0" cy="0" r="14" fill="none" stroke-width="7"/><circle cx="0" cy="-17" r="6"/>`]];
+ return`<svg viewBox="0 0 300 200">${BG(200)}${it.map(([n,g],i)=>{const x=50+(i%3)*100,y=60+Math.floor(i/3)*90;return`<circle cx="${x}" cy="${y}" r="34" fill="#fff"/><g transform="translate(${x} ${y})" fill="#8b6cff" stroke="#8b6cff">${g}</g>${T(x,y+48,n,'middle',10)}`}).join('')}</svg>`},
+lubes:()=>{const C=['A base de agua','De silicona','De aceite'],R=[['Con preservativo',[1,1,0]],['Con juguetes de silicona',[1,0,1]],['En la ducha',[0,1,1]],['Dura mucho',[0,1,1]],['Fácil de limpiar',[1,0,0]]];
+ return`<svg viewBox="0 0 300 200">${BG(200)}${C.map((c,i)=>T(150+i*55,24,['Agua','Silicona','Aceite'][i],'middle',10)).join('')}${R.map(([r,v],j)=>`<rect x="6" y="${34+j*32}" width="288" height="28" rx="8" fill="${j%2?'#fff':'#ffe9ef'}"/>${T(14,52+j*32,r)}${v.map((o,i)=>`<circle cx="${150+i*55}" cy="${48+j*32}" r="10" fill="${o?'#14a697':'#ff4f72'}"/><text x="${150+i*55}" y="${52+j*32}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="sans-serif">${o?'✓':'✕'}</text>`).join('')}`).join('')}</svg>`}
+};
+/* Insertar visuales en los artículos: [id, texto de referencia (se inserta después), bloque] */
+const INS=[
+['guia-placer','## Otras zonas erógenas','[[img:zonas]]'],['guia-placer','## Las fases de la respuesta sexual','[[img:fases]]'],
+['clitoris','## Cómo es','[[img:clitoris]]'],
+['orgasmo','## Lo que ayuda','[[pos:cat,amazona,reclinada,cojin,cucharita-pierna]]'],
+['deseo-ciclo','Las hormonas no lo deciden todo','[[img:deseo]]'],
+['juguetes','## Tipos más comunes','[[img:juguetes]]'],
+['lubricantes','## Tipos','[[img:lubes]]'],
+['oral','## Claves para disfrutarlo','[[pos:oral-ella,oral-ella-cojin,oral-ella-borde,trono,oral-ella-sofa,sobre-el,oral-el,oral-el-silla,69-lado]]'],
+['anal','## Si queréis probar','Posturas en las que es más fácil ir despacio y que quien recibe controle el ritmo:'],
+['anal','Posturas en las que es más fácil','[[pos:cucharita,tumbada,amazona,perrito]]'],
+['posturas','## Ella encima','[[pos:amazona,reclinada,cuclillas]]'],['posturas','## Cucharita','[[pos:cucharita,cucharita-pierna]]'],
+['posturas','## Alineación coital','[[pos:cat]]'],['posturas','## Con cojín','[[pos:cojin,oral-ella-cojin]]'],
+['posturas','## Sentados frente a frente','[[pos:loto,mecedora,encima-sentado]]'],['posturas','## Desde atrás','[[pos:perrito,pecho-abajo,rodillas]]'],
+['posturas-suaves','Hay días en los que apetece','[[pos:cucharita,lado-frente,inclinada,piernas-juntas]]'],
+['sexo-regla','## Para que sea cómodo','[[pos:cucharita,ducha,banera,tumbada]]'],
+['dolor-sexo','## Qué hacer ya','[[pos:piernas-juntas,inclinada,cucharita,lado-frente]]'],
+['sexo-embarazo','En un embarazo sin complicaciones','[[pos:cucharita,lado-frente,borde,amazona]]'],
+['sin-penetracion','El sexo es mucho más que la penetración','[[pos:oral-ella,69-lado,oral-el-lado]]'],
+['primera-vez','## Consejos','[[pos:misionero,amazona,cucharita]]'],
+['buscar','• Relaciones cada 1 o 2 días','[[pos:misionero,cojin]]'],
+['intimidad','## Pequeños hábitos','[[pos:rodillas-frente,loto,lado-frente]]']
+];
+for(const[id,ref,blk]of INS){const a=M.ART.find(x=>x[0]===id);if(!a)continue;const b=a[5];const i=b.findIndex(t=>t.startsWith(ref));if(i<0||b.includes(blk))continue;b.splice(i+1,0,blk)}
+})(window.MAREA);

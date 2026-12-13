@@ -344,7 +344,9 @@ nav.tabs button.on{color:var(--rose)}
 article{padding:0 20px}
 article h3{font-size:21px;margin:22px 0 8px}
 article p{margin:0 0 12px;font-size:17px;line-height:1.6}
-article ul{margin:0 0 12px;padding-left:22px}article li{margin:6px 0;font-size:17px;line-height:1.5}
+article ul{margin:0 0 12px;padding-left:22px}
+.artpos{margin:6px -20px 16px;padding:2px 20px 8px}
+.artimg{margin:8px 0 16px;border-radius:18px;overflow:hidden;box-shadow:0 2px 14px #b0405a18}.artimg svg{display:block;width:100%;height:auto}article li{margin:6px 0;font-size:17px;line-height:1.5}
 .ahead svg{display:block;width:100%;height:auto}
 .opts{display:grid;gap:10px}
 .opt{display:flex;justify-content:space-between;align-items:center;text-align:start;background:var(--card);border-radius:18px;padding:16px 18px;font-weight:700;font-size:16px;min-height:56px}
@@ -768,9 +770,15 @@ function renderExplorar(){
   else h=`<div class="agrid">${ART.filter(a=>a.cat===exCat).map(tipH).join('')}</div>`;
   $('#ex-body').innerHTML=h+'<div style="height:20px"></div>';
 }
+let backArt=null;
 function openArt(id){
-  const a=AID[id];if(!a)return;let inList=false,html='';
-  for(const b of a.b){if(b.startsWith('• ')){if(!inList){html+='<ul>';inList=true}html+=`<li>${esc(b.slice(2))}</li>`;continue}if(inList){html+='</ul>';inList=false}html+=b.startsWith('## ')?`<h3>${esc(b.slice(3))}</h3>`:`<p>${esc(b)}</p>`}
+  const a=AID[id];if(!a)return;backArt=id;let inList=false,html='';
+  for(const b of a.b){
+    if(b.startsWith('[[pos:')||b.startsWith('[[img:')){if(inList){html+='</ul>';inList=false}
+      if(b.startsWith('[[pos:')){const L=b.slice(6,-2).split(',').map(id=>C0.POS.find(x=>x.id===id)).filter(Boolean);html+=`<div class="hs artpos">${L.map(x=>posCard(x,170)).join('')}</div>`}
+      else{const f=(C0.VIS||{})[b.slice(6,-2)];if(f)html+=`<div class="artimg">${f()}</div>`}
+      continue}
+    if(b.startsWith('• ')){if(!inList){html+='<ul>';inList=true}html+=`<li>${esc(b.slice(2))}</li>`;continue}if(inList){html+='</ul>';inList=false}html+=b.startsWith('## ')?`<h3>${esc(b.slice(3))}</h3>`:`<p>${esc(b)}</p>`}
   if(inList)html+='</ul>';
   const rel=ART.filter(x=>x.cat===a.cat&&x.id!==a.id).sort((x,y)=>hashN(x.id+a.id)-hashN(y.id+a.id)).slice(0,6);
   $('#rd').innerHTML=`<div class="ahead">${ill(a.mot,a.cat,a.id,150)}</div><article><p class="small" style="color:var(--rose);font-weight:800;margin:16px 0 4px">${esc(a.cat.toUpperCase())} · ${a.min} MIN</p><h2 style="margin-bottom:14px">${esc(a.t)}</h2>${html}<p class="small mute">Información general. Ante cualquier duda sobre tu caso, consulta a un profesional.</p><button class="btn w" data-ask="${esc('Tengo una duda sobre: '+a.t)}" style="margin:6px 0 20px">Preguntar una duda sobre esto</button></article><div class="sec-t"><h3>Sigue leyendo</h3></div><div class="hs">${rel.map(tipH).join('')}</div><div style="height:30px"></div>`;
@@ -942,7 +950,7 @@ function renderPosturas(){
 function openPos(id){
   const x=C0.POS.find(p=>p.id===id);if(!x)return;const fav=S.set.fav.includes(id),tr=S.set.tried.includes(id);
   const rate=(lbl,v,c)=>`<div class="rate" style="--c:${c}"><span>${lbl}</span><div>${[1,2,3,4,5].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</div></div>`;
-  $('#rd').innerHTML=`<div>${posSvg(x)}</div><article><p class="small" style="color:var(--rose);font-weight:800;margin:16px 0 4px">${esc(x.c.toUpperCase())}</p><h2 style="margin-bottom:14px">${esc(x.n)}</h2>${rate('Intimidad',x.r[0],'var(--rose)')}${rate('Placer para ella',x.r[1],'var(--lav)')}${rate('Dificultad',x.r[2],'var(--sun)')}${x.t.length?`<div class="chips" style="margin:12px 0">${x.t.map(t=>`<span class="chip pl" style="min-height:34px;font-size:13px">${esc(cap(t))}</span>`).join('')}</div>`:''}<h3>Cómo es</h3><p>${esc(x.d)}</p><h3>Truco</h3><p>${esc(x.tip)}</p><div class="two" style="margin:16px 0 24px"><button class="btn ${fav?'':'alt'}" data-pfav="${x.id}">${fav?'♥ Favorita':'♡ Favorita'}</button><button class="btn ${tr?'':'alt'}" data-ptry="${x.id}">${tr?'✓ Probada':'La hemos probado'}</button></div></article>`;
+  $('#rd').innerHTML=`<div>${posSvg(x)}</div><article><p class="small" style="color:var(--rose);font-weight:800;margin:16px 0 4px">${esc(x.c.toUpperCase())}</p><h2 style="margin-bottom:14px">${esc(x.n)}</h2>${rate('Intimidad',x.r[0],'var(--rose)')}${rate('Placer para ella',x.r[1],'var(--lav)')}${rate('Dificultad',x.r[2],'var(--sun)')}${x.t.length?`<div class="chips" style="margin:12px 0">${x.t.map(t=>`<span class="chip pl" style="min-height:34px;font-size:13px">${esc(cap(t))}</span>`).join('')}</div>`:''}<h3>Cómo es</h3><p>${esc(x.d)}</p><h3>Truco</h3><p>${esc(x.tip)}</p>${backArt?`<button class="btn alt w" data-a="${backArt}" style="margin-top:8px">← Volver al artículo</button>`:''}<div class="two" style="margin:16px 0 24px"><button class="btn ${fav?'':'alt'}" data-pfav="${x.id}">${fav?'♥ Favorita':'♡ Favorita'}</button><button class="btn ${tr?'':'alt'}" data-ptry="${x.id}">${tr?'✓ Probada':'La hemos probado'}</button></div></article>`;
   $('#reader').hidden=false;$('#reader .sheet').scrollTop=0;
 }
 
@@ -1102,7 +1110,7 @@ document.addEventListener('click',e=>{
   const a2=e.target.closest('[data-a2]');if(a2){openArt(a2.dataset.a2);return}
   const ak=e.target.closest('[data-ask]');if(ak){$('#reader').hidden=true;ask(ak.dataset.ask);return}
   const gm=e.target.closest('[data-game]');if(gm){openGame(gm.dataset.game);return}
-  const ps=e.target.closest('[data-pos]');if(ps){openPos(ps.dataset.pos);return}
+  const ps=e.target.closest('[data-pos]');if(ps){if($('#reader').hidden||!ps.closest('#rd'))backArt=null;openPos(ps.dataset.pos);return}
   const pf=e.target.closest('[data-pf]');if(pf){posF=pf.dataset.pf;renderPosturas();return}
   const rc=e.target.closest('[data-rec]');if(rc){if(rc.dataset.rec==='check')pregCheck();else{exCat=rc.dataset.rec;$('#search').value='';location.hash='explorar';renderExplorar()}return}
   const ac=e.target.closest('[data-act]');if(ac){const t=today(),x=ac.dataset.act;
@@ -1142,7 +1150,7 @@ $('#sh-close').addEventListener('click',closeSheet);$('#sh-done').addEventListen
 $('#sh-prev').addEventListener('click',()=>openDay(add(cur,-1)));
 $('#sh-next').addEventListener('click',()=>{if(cur<today())openDay(add(cur,1))});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
-$('#rd-close').addEventListener('click',()=>{$('#reader').hidden=true;clearInterval(timer);timer=null});
+$('#rd-close').addEventListener('click',()=>{$('#reader').hidden=true;backArt=null;clearInterval(timer);timer=null});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#sheet').hidden)closeSheet();if(!$('#reader').hidden){$('#reader').hidden=true;clearInterval(timer);timer=null}});
 // juegos dentro del lector
 $('#rd').addEventListener('click',e=>{const id=e.target.id;
