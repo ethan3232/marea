@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ok() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['izarubesp32@gmail.com', 'kisolar@gmail.com'];
+    }
+    // Datos privados de cada persona: solo los puede leer y escribir su dueña o dueño
+    match /marea/{uid}/{document=**} {
+      allow read, write: if ok() && request.auth.uid == uid;
+    }
+    // Lo que cada persona decide compartir con su pareja
+    match /marea_shares/{uid} {
+      allow read: if ok();
+      allow write: if ok() && request.auth.uid == uid;
+    }
+  }
+}
