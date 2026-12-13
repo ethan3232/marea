@@ -630,22 +630,22 @@ function renderHoy(m){
   $('#week').innerHTML=[...Array(7)].map((_,i)=>{const k=add(t,i-dow);return`<span class="${k===t?'h':''}">${k===t?'HOY':'LMXJVSD'[i]}</span>`}).join('')+[...Array(7)].map((_,i)=>{const k=add(t,i-dow);return`<button class="${dayClass(k,m)} ${k===t?'today':''}" data-k="${k}" aria-label="${esc(fmt(k,{weekday:'long',day:'numeric'}))}">${P(k).getDate()}</button>`}).join('');
   const pg=!PV&&S.set.preg.on&&pregInfo();let o,sm,big,em,btn,act;
   if(pg){o=ORB.preg;sm='Embarazo';big='Semana '+Math.max(0,pg.w);em=(pg.d?plural(pg.d,'día')+' · ':'')+'parto '+fmt(pg.due,{day:'numeric',month:'short'});btn='Registrar hoy';act='log';ringDots(40,i=>i<pg.w?'fert':'',Math.min(39,Math.max(0,pg.w)))}
-  else if(m.none){o=ORB.none;sm='Bienvenida a Marea';big='¡Hola!';em='Indica tu última regla';btn='Añadir regla';act='setlast';ringDots(28,()=>'',-1)}
+  else if(m.none){o=ORB.none;sm='Bienvenida a Marea';big='¡Hola!';em='Márcala en el calendario';btn='Marcar mi regla';act='edit';ringDots(28,()=>'',-1)}
   else{o=ORB[m.phase];const n=diff(t,m.next);
-    if(m.late>0){sm=PV?'Su regla se retrasa':'La regla se retrasa';big=plural(m.late,'día');em='Respecto a lo previsto';btn=PV?'Ver calendario':'Me ha venido';act=PV?'cal':'start'}
+    if(m.late>0){sm=PV?'Su regla se retrasa':'La regla se retrasa';big=plural(m.late,'día');em='Respecto a lo previsto';btn=PV?'Ver calendario':'Marcar regla';act=PV?'cal':'edit'}
     else if(m.inPer){sm=PV?'Tiene la regla':'Regla';big='Día '+m.day;em='Próxima en '+plural(diff(t,m.starts[1]||m.next),'día');btn=PV?'Ver calendario':'Editar regla';act=PV?'cal':'edit'}
-    else{sm=PV?'Su regla en':'Regla en';big=n===0?'Hoy':plural(n,'día');em=pctTxt(pct(t,m))+' prob. de embarazo hoy';btn=PV?'Ver calendario':'Me ha venido';act=PV?'cal':'start'}
+    else{sm=PV?'Su regla en':'Regla en';big=n===0?'Hoy':plural(n,'día');em=pctTxt(pct(t,m))+' prob. de embarazo hoy';btn=PV?'Ver calendario':'Marcar regla';act=PV?'cal':'edit'}
     const C=m.C;ringDots(C,i=>{const d=i+1;return d<=m.Pl?'per':d===m.ovDay?'ovu':(d>=m.ovDay-5&&d<=m.ovDay+1)?'fert':''},Math.min(m.day,C)-1)}
   const orb=$('#orb');orb.style.setProperty('--og',o[0]);orb.style.setProperty('--os',o[1]);orb.style.setProperty('--oc',o[2]);
   orb.innerHTML=`<small>${esc(sm)}</small><b>${esc(big)}</b><em>${esc(em)}</em><button data-act="${act}">${esc(btn)}</button>`;
   // cuerpo
   let h='';
-  if(m.none&&!pg){h+=`<div class="card" style="text-align:center">${ill('calendar','Ciclo','start',100)}<h3 style="margin:14px 0 6px">¿Cuándo empezó tu última regla?</h3><p class="mute small" style="margin:0 0 6px">Con esta fecha calculo cuándo te vendrá la próxima, tu ventana fértil y tu ovulación.</p><input type="date" id="h-last" max="${t}" aria-label="Primer día de tu última regla"><div class="two"><div><label class="f" for="h-cyc">Ciclo (días)</label><input type="number" id="h-cyc" value="${S.set.cycle}" min="18" max="60"></div><div><label class="f" for="h-per">Regla (días)</label><input type="number" id="h-per" value="${S.set.period}" min="1" max="12"></div></div><button class="btn w" id="h-go" style="margin-top:14px">Calcular mis próximas reglas</button></div>`}
+  if(m.none&&!pg){h+=`<div class="card" style="text-align:center">${ill('calendar','Ciclo','start',100)}<h3 style="margin:14px 0 6px">Marca tu regla en el calendario</h3><p class="mute small" style="margin:0 0 14px">Toca el primer día de tu última regla y calculo cuándo te vendrá la próxima, tu ventana fértil y tu ovulación.</p><button class="btn w" data-act="edit">Abrir el calendario</button></div>`}
   else if(pg){const w=pg.w,sz=[...SIZES].reverse().find(x=>w>=x[0]),nt=PNOTE.find(x=>w<x[0]);
     h+=`<div class="card">${ill('flower','Embarazo','preg'+w,90)}<h3 style="margin:14px 0 6px">${w<14?'Primer':w<28?'Segundo':'Tercer'} trimestre</h3>${sz?`<p style="margin:0 0 8px"><b>Tamaño aproximado:</b> ${esc(sz[1])}.</p>`:''}<p style="margin:0">${esc(nt[1])}</p></div><div class="kv"><div><span>Fecha probable de parto</span><b>${esc(fmt(pg.due,{day:'numeric',month:'long'}))}</b></div><div><span>Quedan</span><b>${plural(Math.max(0,280-pg.dd),'día')}</b></div></div>`}
   else{
     if(m.late>0&&PV)h+=`<div class="alert"><b>Su regla se retrasa ${plural(m.late,'día')}.</b><p class="small" style="margin:6px 0 0">Puede ser estrés, viajes o cambios. Si os preocupa, habladlo con calma y, si hace falta, haced un test juntos.</p></div>`;
-    else if(m.late>0)h+=`<div class="alert"><b>Tu regla se retrasa ${plural(m.late,'día')}.</b><p class="small" style="margin:6px 0 10px">Puede ser estrés, viajes o cambios. Si hubo relaciones sin protección, ya puedes hacerte un test.</p><div class="row"><button class="btn" data-act="start" style="padding:10px 16px">Me ha venido</button><button class="btn alt" data-rec="check" style="padding:10px 16px">¿Estoy embarazada?</button></div></div>`;
+    else if(m.late>0)h+=`<div class="alert"><b>Tu regla se retrasa ${plural(m.late,'día')}.</b><p class="small" style="margin:6px 0 10px">Puede ser estrés, viajes o cambios. Si hubo relaciones sin protección, ya puedes hacerte un test.</p><div class="row"><button class="btn" data-act="edit" style="padding:10px 16px">Marcar en el calendario</button><button class="btn alt" data-rec="check" style="padding:10px 16px">¿Estoy embarazada?</button></div></div>`;
     h+=predCard(m);
     h+=`<div class="card"><h3>${esc(m.phase)}</h3><p style="margin:8px 0 0">${esc(TIPS[m.phase])}</p></div>`;
     h+=`<div class="card"><div class="row" style="justify-content:space-between"><h3>${PV?'Sus próximas reglas':'Tus próximas reglas'}</h3>${PV?'':'<button data-act="edit" style="color:var(--rose);font-weight:800">Editar</button>'}</div>`+m.starts.slice(0,3).map(p=>{const e=add(p,m.Pl-1),o2=add(p,-m.L-1);return`<div class="np"><div class="dt"><b>${P(p).getDate()}</b><small>${esc(fmt(p,{month:'short'}))}</small></div><div><b>${esc(fmt(p,{day:'numeric',month:'long'}))} – ${esc(fmt(e,{day:'numeric',month:'long'}))}</b><div class="small mute">${o2>=t?'Ovulación prevista el '+esc(fmt(o2,{day:'numeric',month:'long'})):'Ovulación ya pasada'}</div></div><span class="small mute" style="font-weight:800">en ${diff(t,p)} d</span></div>`}).join('')+`<p class="small mute" style="margin:8px 0 0">Calculado con un ciclo de ${m.C} días y reglas de ${m.Pl} días${m.cyc.length>=2?' (tu media)':''}.</p></div>`;
@@ -686,7 +686,7 @@ function renderCal(m){
 }
 function renderPanel(m){
   const p=$('#calpanel'),t=m.t;
-  if(S.edit){p.innerHTML=`<h3 style="margin-bottom:4px">Editar fechas de regla</h3><p class="small mute" style="margin:0 0 12px">Toca los días en los que tuviste la regla. Las predicciones se recalculan al guardar.</p><div class="two"><button class="btn alt" id="ed-cancel">Cancelar</button><button class="btn" id="ed-save">Guardar</button></div>`;return}
+  if(S.edit){p.innerHTML=`<h3 style="margin-bottom:4px">Marcar mi regla</h3><p class="small mute" style="margin:0 0 12px">Toca el primer día de la regla y se marcan los siguientes. Toca un día marcado para quitarlo. Al guardar se recalculan tus predicciones.</p><div class="two"><button class="btn alt" id="ed-cancel">Cancelar</button><button class="btn" id="ed-save">Guardar</button></div>`;return}
   const k=S.sel||t,d=S.set.ponly?null:m.days[k],cd=cycleDayOf(k,m),cls=dayClass(k,m);
   const pv=pct(k,m),ph=phaseAt(k,m)||'';
   const st=(cls==='per'?'Regla':cls==='pred'?'Regla prevista':cls==='ovu'?'Ovulación estimada':cls==='fert'?'Ventana fértil':ph.replace('Fase ','Fase '))+(pv!=null?' · '+pctTxt(pv)+' de embarazo':'');
@@ -1019,7 +1019,7 @@ function closeSheet(){if(tmr){clearTimeout(tmr);saveFields()}$('#sheet').hidden=
 
 /* ---------- onboarding ---------- */
 const ob={step:0,goals:[],sexg:[],conds:[],date:'',cycle:28,period:5,height:'',weight:''};
-const OSTEPS=['goals','sexg','conds','date','body'];
+const OSTEPS=['goals','sexg','conds','body'];
 const obSteps=()=>OSTEPS.filter(s=>s!=='sexg'||ob.goals.includes('Mejorar mi vida sexual'));
 const opts=(g,L,sel)=>`<div class="opts" data-og="${g}">${L.map(x=>`<button class="opt${sel.includes(x)?' on':''}" data-v="${esc(x)}" aria-pressed="${sel.includes(x)}">${esc(x)}</button>`).join('')}</div>`;
 function renderOnb(){
@@ -1045,7 +1045,7 @@ function finishOnb(){
   S.set=cleanSet({...S.set,goals:ob.goals,sexg:ob.sexg,conds:ob.conds,cycle:ob.cycle,period:ob.period,height:ob.height,started:true,preg:{on:preg&&ok,lmp:preg&&ok?k:''}});
   saveSet();$('#onb').hidden=true;
   const w=parseFloat(ob.weight);if(w>=20&&w<=300){const t=today();saveDay(t,clean(t,{...S.days[t],weight:w}),1)}
-  if(ok&&!preg)setLastPeriod(k);else render();
+  render();if(!preg){startEdit();setTimeout(()=>toast('Toca el primer día de tu última regla'),400)}
 }
 
 /* ---------- pregunta ---------- */
@@ -1116,10 +1116,13 @@ document.addEventListener('click',e=>{
 });
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.v});
 $('#b-me').addEventListener('click',()=>location.hash='ajustes');
-document.querySelector('.quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)openDay(today(),b.dataset.q)});
+document.querySelector('.quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;if(b.dataset.q==='flow')startEdit();else openDay(today(),b.dataset.q)});
 $('#week').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;if(S.set.ponly){S.sel=b.dataset.k;location.hash='calendario'}else openDay(b.dataset.k)});
 $('#cal').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
-  if(S.edit){if(k>today())return;S.eset.has(k)?S.eset.delete(k):S.eset.add(k);const on=S.eset.has(k),ck=b.querySelector('.ck');ck.classList.toggle('on',on);ck.innerHTML=on?'<svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" stroke="#fff" stroke-width="3" fill="none"/></svg>':'';return}
+  if(S.edit){if(k>today())return;
+    if(S.eset.has(k))S.eset.delete(k);
+    else{S.eset.add(k);if(!S.eset.has(add(k,-1))&&!S.eset.has(add(k,1))){const n=model().Pl||S.set.period;for(let i=1;i<n;i++){const d=add(k,i);if(d>today())break;S.eset.add(d)}}}
+    $$('#cal .dc').forEach(c=>{const ck=c.querySelector('.ck');if(!ck)return;const on=S.eset.has(c.dataset.k);ck.classList.toggle('on',on);ck.innerHTML=on?'<svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" stroke="#fff" stroke-width="3" fill="none"/></svg>':''});return}
   $$('#cal .sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');S.sel=k;const pm=S.set.ponly?partnerModel():null;renderPanel(pm&&!pm.pshare?pm:model())});
 $('#calpanel').addEventListener('click',e=>{const id=e.target.id;
   if(id==='ed-start')startEdit();else if(id==='ed-cancel'){S.edit=false;S.eset=null;render()}else if(id==='ed-save')saveEdit();else if(id==='cal-log')openDay(S.sel||today())});
